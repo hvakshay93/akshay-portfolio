@@ -166,7 +166,6 @@ function SectionHeading({ eyebrow, title, description }) {
 
 function SwarmPortrait() {
   const canvasRef = React.useRef(null)
-  const [rebuildKey, setRebuildKey] = React.useState(0)
   const [revealed, setRevealed] = React.useState(false)
 
   React.useEffect(() => {
@@ -249,7 +248,7 @@ function SwarmPortrait() {
       cancelled = true
       cancelAnimationFrame(frame)
     }
-  }, [rebuildKey])
+  }, [])
 
   return (
     <div className="swarm-portrait">
@@ -257,9 +256,6 @@ function SwarmPortrait() {
       <canvas ref={canvasRef} aria-hidden="true" />
       <div className="portrait-scanline" />
       <div className="portrait-caption"><span>AKSHAY RANGANATH H V</span><span>PROFILE / 001</span></div>
-      <button className="rebuild-button" onClick={() => setRebuildKey(key => key + 1)} type="button">
-        <Workflow size={13} /> REBUILD WITH SWARM
-      </button>
     </div>
   )
 }
